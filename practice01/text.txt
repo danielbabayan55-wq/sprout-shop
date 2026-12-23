@@ -1,0 +1,146 @@
+// let cartTotal = Number(localStorage.getItem('sproutCart')) || 0
+
+// const cartBadge = document.querySelector('.cart-count')
+// if (cartBadge) {
+//     cartBadge.textContent = cartTotal
+// }
+
+// const addBtns = document.querySelectorAll('.add-btn, .product-grid button, .card button')
+// addBtns.forEach((btn) => {
+//     btn.addEventListener('click', (e) => {
+//         const card = btn.closest('.product-grid') || btn.closest('.card') || btn.closest('.product-detail')
+//         const qtyEl = card.querySelector('.qty-box')?.children[1]
+//         const qty = qtyEl ? Number(qtyEl.textContent) : 1
+//         e.preventDefault()
+//         cartTotal += qty
+//         if (cartBadge) {
+//             cartBadge.textContent = cartTotal
+//         }
+//         localStorage.setItem('sproutCart', cartTotal)
+
+//         btn.textContent = 'Added ✓'
+//         setTimeout(() => {
+//             btn.textContent = 'Add to Cart'
+//         }, 1000)
+//         let cart = JSON.parse(localStorage.getItem('sproutCartItems')) || []
+//         const img = card.querySelector('img').src
+//         const title = card.querySelector('h3, h1').textContent
+//         const price = parseFloat(card.querySelector('.price, p').textContent.replace('$', ''))
+//         cart.push({ img, title, price, qty })
+//         localStorage.setItem('sproutCartItems', JSON.stringify(cart))
+//     })
+// })
+
+// const regForm = document.querySelector('.auth-card')
+
+// const passInputs = document.querySelectorAll('input[type ="password"]')
+
+// if (regForm && passInputs.length === 2) {
+//     regForm.addEventListener('submit', (e) => {
+//         if (passInputs[0].value !== passInputs[1].value) {
+//             e.preventDefault()
+//             alert('Passwords do not match! Please try again.')
+//         }
+//         else {
+//             e.preventDefault()
+//             alert('Registration successful! Welcome to Sprout.')
+//         }
+//     })
+// }
+
+// const product = document.querySelectorAll('a[href="product.html"]')
+// product.forEach((link) => {
+//     link.addEventListener('click', (e) => {
+//         const card = link.closest('.product-grid') || link.closest('.card')
+//         const imgs = card.querySelectorAll('img')
+//         const img = imgs[0].src
+//         const img2 = imgs[1] ? imgs[1].src : imgs[0].src
+//         const title = card.querySelector('h3').textContent
+//         const price = card.querySelector('p').textContent
+
+//         localStorage.setItem('selectedProduct', JSON.stringify({
+//             img, img2, title, price
+//         }))
+//     })
+// })
+
+// const savedProduct = JSON.parse(localStorage.getItem('selectedProduct'))
+
+// if (mainImg && savedProduct) {
+//     mainImg.src = savedProduct.img
+//     if (thumbs[0]) thumbs[0].src = savedProduct.img
+//     if (thumbs[1]) thumbs[1].src = savedProduct.img2 || savedProduct.img
+
+//     document.querySelector('.product-info h1').textContent = savedProduct.title
+
+//     document.querySelector('.product-info .price').textContent = savedProduct.price
+// }
+
+
+
+// const cartContainer = document.querySelector('.cart-items .wrapper')
+
+// if (cartContainer) {
+//     let cart = JSON.parse(localStorage.getItem('sproutCartItems')) || []
+//     cartContainer.addEventListener('click', (e) => {
+//         if (e.target.classList.contains('remove-btn')) {
+//             const idx = e.target.dataset.index
+//             cart.splice(idx, 1)
+//             localStorage.setItem('sproutCartItems', JSON.stringify(cart))
+//             let newTotal = 0
+//             cart.forEach((item) => {
+//                 newTotal += item.qty
+//             })
+//             localStorage.setItem('sproutCart', newTotal)
+//             location.reload()
+//         }
+//     })
+//     cartContainer.addEventListener('change', (e) => {
+//         if (e.target.type === 'number') {
+//             const idx = e.target.dataset.index
+
+//             cart[idx].qty = Number(e.target.value)
+//             localStorage.setItem('sproutCartItems', JSON.stringify(cart))
+//             let newTotal = 0
+//             cart.forEach((item) => { newTotal += item.qty })
+//             localStorage.setItem('sproutCart', newTotal)
+//             location.reload()
+//         }
+//     })
+
+//     cartContainer.innerHTML = ''
+//     let subtotal = 0
+//     cart.forEach((item, index) => {
+//         cartContainer.innerHTML += `
+//         <div class="cart-item">
+//                 <picture><img
+//                  src="${item.img}"
+//                  alt=""></picture>
+//                     <h3>${item.title}</h3>
+//                     <label>
+//                         <input type="number" value="${item.qty}" min="1" data-index="${index}">
+//                      </label>
+//                     <p>$${(item.price * item.qty).toFixed(2)}</p>
+//                     <button class="remove-btn" data-index="${index}">Remove</button>
+//          </div>`
+//         subtotal += item.price * item.qty
+
+//     })
+
+//     document.querySelector('.cart-subtotal').textContent = '$' + subtotal.toFixed(2)
+//     document.querySelector('.cart-total').textContent = '$' + subtotal.toFixed(2)
+// }
+
+// https://static.wixstatic.com/media/c837a6_89565e4bce654835945649c9c9420921~mv2.png/v1/fill/w_369,h_491,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_89565e4bce654835945649c9c9420921~mv2.png
+
+
+//  btn.addEventListener('click', () => {
+//             const qtySpan = btn.parentElement.querySelector('.qty-box span')
+
+//             if (qtySpan) {
+//                 cartTotal += Number(qtySpan.textContent)
+//             }
+//             else {
+//                 cartTotal++
+//             }
+//         })
